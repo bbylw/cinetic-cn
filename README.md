@@ -111,7 +111,3 @@ python skills/cinetic-studio/scripts/tempo.py out/FX.mp4 --out out/pace.json --t
 ## 许可证
 
 [MIT](https://github.com/Leonxlnx/cinetic/blob/main/LICENSE) © 2026 Leonxlnx。Studio 的声音目录链接到各自条款下的录音，请检查每条录音的许可，并把所需的署名放进你的影片。开场片及其第三方素材不包含在技能包内。
-
----
-
-_本文件是 [Cinetic 官方 README](https://github.com/Leonxlnx/cinetic/blob/main/README.md) 的中文翻译，供中文读者阅读；如有出入，以英文原文为准。_
