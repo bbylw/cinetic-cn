@@ -1,90 +1,117 @@
-# Cinetic 中文站
+<h1 align="center">
+  <a href="https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4">
+    <img src="https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif" alt="Cinetic v3 · 为编程智能体打造的运动设计。一堵移动的画面之墙折成 Cinetic 标志。" width="752">
+  </a>
+</h1>
 
-[Cinetic](https://github.com/Leonxlnx/cinetic)（v3 / Cinetic Studio）的中文介绍与展示网站。Cinetic 是为编程智能体打造的运动设计技能：给它一句 brief，它会写脚本、做动画、卡音乐、查成片，并交付影片与可编辑的源码。
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4"><b>带声音观看</b></a> · 60 秒 · 1080p60 ·
+  <a href="https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.en.vtt">字幕</a> ·
+  <a href="https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.credits.md">署名</a>
+</p>
 
-> 本站为非官方中文介绍站，内容译写自官方仓库的 README、docs 与 CHANGELOG；影片、音乐与品牌标志的权利归原作者及相应权利人所有。
+<p align="center">
+  <a href="https://github.com/sponsors/Leonxlnx"><img src="https://raw.githubusercontent.com/Leonxlnx/cinetic/main/.github/sponsor.svg" alt="在 GitHub 上赞助 Leon Lin"></a>
+</p>
 
-- 线上地址：<https://cinetic.ndjp.net>
-- 仓库：<https://github.com/bbylw/cinetic-cn>
+**Cinetic v3** 是为编程智能体打造的运动设计技能。把开场片、功能演示、产品更新或解说片的 brief 交给你的智能体，Cinetic Studio 会帮它写脚本、让画面动起来、把剪辑卡在音乐上，并在交付前检查成片。你得到的是影片，**还有能改它的代码**。
 
-## 部署
+这支一分钟的展示片就是用 Studio 制作的。片中的片段都是你可以拍出的影片示例。
 
-推送到 `main` 后，GitHub Actions（`.github/workflows/deploy.yml`）会自动安装依赖、运行 `pnpm check` 与 `pnpm build`，并把 `dist/` 发布到 GitHub Pages。
+<p align="center">
+  <a href="#install-studio">安装 Studio</a> ·
+  <a href="https://github.com/Leonxlnx/cinetic/tree/main/examples/jump">试试改稿</a> ·
+  <a href="https://github.com/Leonxlnx/cinetic/tree/main/examples/launch">学习剪辑</a> ·
+  <a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md">实战指南</a>
+</p>
 
-- 自定义域：`cinetic.ndjp.net`（`public/CNAME` 会随构建写入 `dist/`；DNS 的 A / AAAA 记录指向 GitHub Pages）
-- Pages 的 Source 设为 **GitHub Actions**，HTTPS 强制开启
+<a id="install-studio"></a>
 
-## 技术栈
+## 安装 Studio
 
-- **Vite+ 1.11.1**（`vite-plus`，内置 Vite 8.4、Rolldown、Oxlint、Oxfmt、Vitest）· **pnpm 12.30.1**
-- **React 19.3** + **TypeScript 7.0**
-- **motion 15**（滚动进场、面板切换、弹窗动效）· **lenis 1.3**（平滑滚动）
-- **Fontsource 可变字体**：Hanken Grotesk（品牌拉丁字）、Noto Sans SC、Noto Serif SC（标题衬线）、JetBrains Mono（代码与时间码）
-- 无 UI 组件库；全部版式与微动效为手写 CSS Modules + Canvas 2D
-
-## 本地运行
+选择一种安装方式即可。如果只想安装独立的技能，在终端运行：
 
 ```sh
-pnpm install
-pnpm dev        # http://localhost:5173
-pnpm build      # 类型检查 + 生产构建到 dist/
-pnpm preview    # 预览生产构建
-pnpm check      # vp check：格式、Lint、类型检查
+npx skills add Leonxlnx/cinetic --skill cinetic-studio
 ```
 
-## 页面结构
+或者把 [`skills/cinetic-studio`](https://github.com/Leonxlnx/cinetic/tree/main/skills/cinetic-studio) 复制到你的智能体的 skills 目录。[v3 下载页](https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0) 提供内容相同的 ZIP 包与 `.skill` 文件，任选其一即可。请保持文件夹名称与内容不变。
 
-| 区块               | 说明                                                                                    |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| Hero + 跑马灯      | 动态墨迹画布监控卡（`InkFlow`）、逐词标题入场、鼠标视差、实时 GitHub Stars              |
-| 01 认识 Cinetic    | 定位、三个支柱、开放 brief 的片长建议                                                   |
-| 02 快速开始        | 四种安装方式的终端标签页（一键安装 / Codex / Claude Code / 本地工具），可复制命令       |
-| 03 Studio 里有什么 | 六张 Bento 卡片：可移植文件夹、八种合成特效、动态字体、声音、节奏审查、成片检查         |
-| 04 00:46，改一个词 | 交互式墨迹实验室（`InkSplash`）：Cobalt / Coral / Lagoon 三种配色的「jump」泼墨实时预览 |
-| 05 作品            | 官方 v3 开场片与四支短片的强调式网格；悬停静音预览，点击弹窗带声音播放                  |
-| 06 导演方法        | 五站剪辑台（定处理方式 → 排台词 → 造镜头 → 配声音 → 审成片），键盘左右键可切换          |
-| 07 试试这些 Brief  | 三张可复制的提词卡                                                                      |
-| 08 版本            | v3.0.0 → v1.5.0 里程碑与发布链接                                                        |
-| CTA / 页脚         | 安装命令、仓库链接、署名与非官方声明                                                    |
+### Codex 与 Claude Code 插件
 
-## 目录
+两个插件都同时包含 Studio 和 [Cinetic 2 Remotion 套件](https://github.com/Leonxlnx/cinetic/blob/main/docs/setup.md)。制作新片时，让智能体使用 Cinetic Studio；已有项目可以继续使用 `cinetic`。
+
+**Codex CLI** · 在终端运行以下命令。
+
+```sh
+codex plugin marketplace add Leonxlnx/cinetic
+codex plugin add cinetic@cinetic
+```
+
+**Claude Code** · 在 Claude Code 里逐行运行以下命令。
 
 ```text
-public/
-  brand/            官方标志（浅色 / 深色 / lockup）
-  media/            压缩后的演示影片、字幕与海报（WebP）
-src/
-  components/       每个区块一个组件 + 同名 CSS Module
-    InkFlow.tsx      Hero 墨迹画布
-    InkSplash.tsx    交互式泼墨画布
-    VideoModal.tsx   影片弹窗播放器
-  lib/
-    content.ts       全部文案、影片、版本与链接数据
-    smooth.ts        Lenis 初始化与滚动锁定
-  index.css          设计令牌、全局样式、按钮与共享关键帧
+/plugin marketplace add Leonxlnx/cinetic
+/plugin install cinetic@cinetic
 ```
 
-## 媒体与素材
+### 本地渲染
 
-演示影片来自官方仓库的 `media` 分支，为网页重新编码（H.264、最长边 1280、`+faststart`）：
+**工具** · 导演指南与渲染器无关。内置的本地工具需要 Python 3.10+，以及带 libx264 与 ffprobe 的 FFmpeg。要使用完整工具集，请在影片项目的 Python 环境里运行：
 
-| 文件                 | 来源                                          | 时长    |
-| -------------------- | --------------------------------------------- | ------- |
-| `v3-launch.mp4`      | Cinetic v3 开场片（60 s，带英文旁白与立体声） | 10 MB   |
-| `kiln-teaser.mp4`    | Kiln 发布预告                                 | 1.8 MB  |
-| `ledgerly-loop.mp4`  | Ledgerly 静音功能循环                         | 0.65 MB |
-| `quire-vertical.mp4` | Quire 竖屏短片（720 × 1280）                  | 0.6 MB  |
-| `halden-sting.mp4`   | Halden 标志动效                               | 0.14 MB |
+```sh
+python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless
+```
 
-影片以 MIT 许可随仓库发布；音乐与素材署名见[官方 credits](https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.credits.md)。
+[安装细节与第一批命令](https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md#start-small) · [阅读技能说明](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/SKILL.md) · [使用你自己的渲染器](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md) · [新特性](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md)
 
-## 字体说明
+## 开场片里有什么
 
-中文可变字体通过 `@fontsource-variable` 自托管，按 `unicode-range` 分片：构建产物包含全部分片（约 25 MB），但浏览器只按页面实际用到的字符下载对应分片。
+**在 00:46 改一个词。** 在 [Jump 示例](https://github.com/Leonxlnx/cinetic/tree/main/examples/jump) 里，把 `ink = "Cobalt"` 改成 `ink = "Coral"`。先渲染一帧检查配色，然后看这个单词起跳，墨迹泼满整页。
 
-## 设计与无障碍
+**看懂剪辑。** [跟着剪辑图](https://github.com/Leonxlnx/cinetic/tree/main/examples/launch) 排练台词、逐帧检查衔接，或倾听画笔落到纸上的那一刻。想要无缝动画，试试 [四秒循环](https://github.com/Leonxlnx/cinetic/tree/main/examples/loop)。
 
-- 品牌色取自官方标志规范：Ink `#0D1012`、Paper `#FCFDFE`、Azure `#0574C7`、Red `#D8413C`、Teal `#11938C`
-- 尊重 `prefers-reduced-motion`：关闭平滑滚动、画布动画与进场位移
-- 弹窗支持 Esc 关闭、焦点落到关闭按钮并锁定页面滚动；标签栏支持方向键
-- 已在 1440 / 1100 / 1024 / 768 / 390 宽度检查无横向溢出，生产构建无控制台报错与失败请求
+## 试试这些 Brief
+
+> 用 $cinetic-studio 为我们的翻译工具做一支 20 秒功能短片。展示同一封邀请函写给朋友、和写给新客户时有什么不同。交付带音乐、音效、署名和可编辑源码的成片。
+
+好的剪辑可以让「Zeit?」停在原地，而「Haben Sie」变成「Hast du」。观众一眼就能看出正式德语变成了熟络的语气。产品只需打开到足以展示如何切换语气即可。
+
+> 用 $cinetic-studio 解释为什么我们不是每个月都能看到日食。展示月球的影子如何移动。让答案在没有声音的情况下也清楚。
+
+> 用 $cinetic-studio 为我们的页面编辑器做一支发布片。用宣传册里的那条河，展示新的文字环绕功能如何工作。
+
+Studio 没有参考片也能开始。如果有参考片，告诉智能体要研究哪一个瞬间：它会比较本地文件里的节奏与运动，同时为你创作原创画面。默认的横屏格式是 1920 × 1080、60 fps；需要其他尺寸或时长，请在 brief 里说明。
+
+## v3 里有什么
+
+| 创作决策                 | Studio 给智能体的能力                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 什么应该先动？           | [开场指导](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/launch.md) 与 [定时脚本排练](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md#play-the-words-before-there-is-a-movie)                                                                                                                                |
+| 什么在剪辑点保持不动？   | [字体与运动](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/type-and-vfx.md)：实测基线、轮廓与间距                                                                                                                                                                                                                                                    |
+| 一个镜头如何变成下一个？ | [八种合成特效](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/effects.md)：可运行示例、遮罩与时间                                                                                                                                                                                                                                                     |
+| 哪支配乐与画面最合？     | [本地试听室](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md#listen-against-one-picture)：匹配响度、切换曲目、单独检查音效                                                                                                                                                                                                                    |
+| 剪辑在哪里慢下来？       | [节奏审查](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/effects.md#review-the-weak-seconds)、[并排回放](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md#compare-two-moments) 与 [导出检查](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md#review-a-delivered-file) |
+
+### 看特效动起来
+
+在仓库检出目录中，安装可选依赖后，渲染一段无声测试与一张接触表。下面的命令会把结果写到当前目录的 `out/`。
+
+```sh
+python skills/cinetic-studio/scripts/fx_preview.py --sheet out/FX.png --movie out/FX.mp4
+python skills/cinetic-studio/scripts/tempo.py out/FX.mp4 --out out/pace.json --tail 1
+```
+
+接着在一版粗剪上试试 `tempo.py`。把最安静的段落与最热闹的段落对着播一遍，再决定观众是否需要这段停顿，然后才动手剪。[浏览实战指南](https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md) 查看完整示例。
+
+## 参与贡献
+
+运行 `python evals/studio.py`，可在一份隔离的 Studio 副本上测试合成器、字体、音频比较、编码与导出审查。加上 `--pack cinetic-studio.zip` 可以把测试过的文件夹另存到新路径。CI 也会检查现有的 Remotion 套件。[开发说明](https://github.com/Leonxlnx/cinetic/blob/main/docs/studio-previews.md) 介绍了七个预览。[发布检查](https://github.com/Leonxlnx/cinetic/blob/main/docs/release/README.md) 说明了如何在本地构建并验证下载包。
+
+## 许可证
+
+[MIT](https://github.com/Leonxlnx/cinetic/blob/main/LICENSE) © 2026 Leonxlnx。Studio 的声音目录链接到各自条款下的录音，请检查每条录音的许可，并把所需的署名放进你的影片。开场片及其第三方素材不包含在技能包内。
+
+---
+
+_本文件是 [Cinetic 官方 README](https://github.com/Leonxlnx/cinetic/blob/main/README.md) 的中文翻译，供中文读者阅读；如有出入，以英文原文为准。_
