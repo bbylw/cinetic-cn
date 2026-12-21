@@ -1,0 +1,55 @@
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid rgba(252, 253, 254, 0.06);
+  border-bottom: 1px solid rgba(252, 253, 254, 0.06);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+  will-change: transform;
+}
+
+.ticker:hover .track {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+  padding: 19px 34px 19px 0;
+  font-family: "Hanken Grotesk Variable", var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: rgba(252, 253, 254, 0.82);
+}
+
+.mark {
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .item {
+    gap: 22px;
+    padding: 15px 22px 15px 0;
+    font-size: 11.5px;
+  }
+  .track {
+    animation-duration: 34s;
+  }
+}
