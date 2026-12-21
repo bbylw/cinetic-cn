@@ -4,6 +4,16 @@
 
 > 本站为非官方中文介绍站，内容译写自官方仓库的 README、docs 与 CHANGELOG；影片、音乐与品牌标志的权利归原作者及相应权利人所有。
 
+- 线上地址：<https://cinetic.ndjp.net>
+- 仓库：<https://github.com/bbylw/cinetic-cn>
+
+## 部署
+
+推送到 `main` 后，GitHub Actions（`.github/workflows/deploy.yml`）会自动安装依赖、运行 `pnpm check` 与 `pnpm build`，并把 `dist/` 发布到 GitHub Pages。
+
+- 自定义域：`cinetic.ndjp.net`（`public/CNAME` 会随构建写入 `dist/`；DNS 的 A / AAAA 记录指向 GitHub Pages）
+- Pages 的 Source 设为 **GitHub Actions**，HTTPS 强制开启
+
 ## 技术栈
 
 - **Vite+ 1.11.1**（`vite-plus`，内置 Vite 8.4、Rolldown、Oxlint、Oxfmt、Vitest）· **pnpm 12.30.1**
