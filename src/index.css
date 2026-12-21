@@ -33,6 +33,7 @@
 
   --maxw: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
+  --header-h: 72px;
   --radius-s: 12px;
   --radius-m: 20px;
   --radius-l: 28px;
@@ -57,11 +58,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
   scrollbar-color: rgba(13, 16, 18, 0.35) transparent;
   scrollbar-width: thin;
 }
 
 body {
+  min-height: 100vh;
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 430;
@@ -72,6 +75,19 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+main {
+  overflow-x: clip;
+}
+
+main:focus {
+  outline: none;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 img,
@@ -132,6 +148,29 @@ p {
   border: 0;
 }
 
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 300;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 620;
+  box-shadow: var(--shadow-card);
+  transform: translateY(-150%);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 /* Scroll progress */
 .scroll-progress {
   position: fixed;
@@ -164,10 +203,6 @@ html.lenis body {
 .section {
   position: relative;
   padding-block: clamp(76px, 9.5vw, 140px);
-}
-
-.section[id] {
-  scroll-margin-top: 64px;
 }
 
 .theme-dark {
@@ -355,6 +390,8 @@ html.lenis body {
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-60);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.25s var(--ease-out);
 }
 
@@ -368,6 +405,12 @@ html.lenis body {
   color: var(--paper);
   background: var(--teal);
   border-color: var(--teal);
+}
+
+.copy-btn[data-copied="failed"] {
+  color: var(--paper);
+  background: var(--red);
+  border-color: var(--red);
 }
 
 .copy-btn.on-dark {
@@ -429,6 +472,12 @@ html.lenis body {
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --header-h: 64px;
   }
 }
 

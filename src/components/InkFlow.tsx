@@ -52,6 +52,7 @@ export function InkFlow({
     let h = 0;
     let dpr = 1;
     let raf = 0;
+    let running = false;
     let visible = true;
     let start = performance.now();
 
@@ -130,17 +131,31 @@ export function InkFlow({
       }
     };
 
-    const loop = (now: number) => {
-      if (visible && !document.hidden) draw(now);
-      raf = requestAnimationFrame(loop);
+    const frame = (now: number) => {
+      if (!running) return;
+      draw(now);
+      raf = requestAnimationFrame(frame);
     };
+
+    const sync = () => {
+      const shouldRun = visible && !document.hidden && !reduce;
+      if (shouldRun && !running) {
+        running = true;
+        raf = requestAnimationFrame(frame);
+      } else if (!shouldRun && running) {
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+    };
+
+    const onVisibility = () => sync();
 
     resize();
     start = performance.now();
     if (reduce) {
       draw(start + 4000);
     } else {
-      raf = requestAnimationFrame(loop);
+      sync();
     }
 
     const ro = new ResizeObserver(() => {
@@ -152,15 +167,19 @@ export function InkFlow({
     const io = new IntersectionObserver(
       (entries) => {
         visible = entries[0]?.isIntersecting ?? true;
+        sync();
       },
       { threshold: 0.01 },
     );
     io.observe(wrap);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      running = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [base, mid, light, accent, seed]);
 

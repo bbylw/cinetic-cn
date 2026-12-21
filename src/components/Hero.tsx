@@ -1,10 +1,11 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import type { PointerEvent } from "react";
-import { FEATURED_FILM, INSTALL_CMD } from "../lib/content";
+import { useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
+import { FEATURED_FILM, INSTALL_CMD, PALETTES } from "../lib/content";
 import type { Film } from "../lib/content";
 import { scrollToId } from "../lib/smooth";
 import { CopyButton } from "./CopyButton";
-import { ArrowRight, Play } from "./Icons";
+import { Play } from "./Icons";
 import { InkFlow } from "./InkFlow";
 import { Mark } from "./Mark";
 import styles from "./Hero.module.css";
@@ -34,6 +35,8 @@ export function Hero({ onPlay }: HeroProps) {
   const ry = useMotionValue(0);
   const srx = useSpring(rx, { stiffness: 110, damping: 18, mass: 0.6 });
   const sry = useSpring(ry, { stiffness: 110, damping: 18, mass: 0.6 });
+  const [paletteId, setPaletteId] = useState<string>(PALETTES[0].id);
+  const palette = PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0];
 
   const handleMove = (e: PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== "mouse") return;
@@ -47,6 +50,21 @@ export function Hero({ onPlay }: HeroProps) {
   const handleLeave = () => {
     rx.set(0);
     ry.set(0);
+  };
+
+  const handlePaletteKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const current = PALETTES.findIndex((p) => p.id === paletteId);
+    let next = current;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (current + 1) % PALETTES.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      next = (current - 1 + PALETTES.length) % PALETTES.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = PALETTES.length - 1;
+    else return;
+    e.preventDefault();
+    const id = PALETTES[next].id;
+    setPaletteId(id);
+    window.requestAnimationFrame(() => document.getElementById(`hero-ink-${id}`)?.focus());
   };
 
   return (
@@ -95,13 +113,12 @@ export function Hero({ onPlay }: HeroProps) {
 
           <motion.p className={styles.sub} variants={fade}>
             <strong>Cinetic</strong> 是为编程智能体打造的运动设计技能。给它一个
-            brief——开场片、功能演示、产品更新或解说片——它会写脚本、做动画、卡音乐、查成片。你得到的不只是影片，还有能改的代码。
+            brief——开场片、功能演示、产品更新或解说片——它会写脚本、做动画、卡音乐、查成片。交付的不只是影片，还有能改的代码。
           </motion.p>
 
           <motion.div className={styles.ctas} variants={fade}>
             <button type="button" className="btn btn-primary" onClick={() => scrollToId("install")}>
               安装 Studio
-              <ArrowRight size={18} />
             </button>
             <button
               type="button"
@@ -158,10 +175,18 @@ export function Hero({ onPlay }: HeroProps) {
             <motion.div
               className={styles.monitor}
               style={reduce ? undefined : { rotateX: srx, rotateY: sry }}
+              aria-hidden="true"
             >
               <div className={styles.perf} aria-hidden="true" />
               <div className={styles.screen}>
-                <InkFlow className={styles.ink} seed={3} />
+                <InkFlow
+                  className={styles.ink}
+                  seed={3}
+                  base={palette.canvas.base}
+                  mid={palette.canvas.mid}
+                  light={palette.canvas.light}
+                  accent={palette.canvas.accent}
+                />
                 <div className={`mono ${styles.screenTop}`}>
                   <span className={styles.rec}>
                     <i />
@@ -187,14 +212,34 @@ export function Hero({ onPlay }: HeroProps) {
             </motion.div>
 
             <div className={`${styles.floatCard} mono`} aria-hidden="true">
-              ink = <span className={styles.floatValue}>"Cobalt"</span>
+              ink ={" "}
+              <span className={styles.floatValue} style={{ color: palette.ink[4] }}>
+                "{palette.id}"
+              </span>
             </div>
 
-            <div className={styles.floatPalette} aria-hidden="true">
-              <span className={styles.swatch} style={{ background: "#06408A" }} />
-              <span className={styles.swatch} style={{ background: "#B92E25" }} />
-              <span className={styles.swatch} style={{ background: "#0E7C78" }} />
-              <span className={`mono ${styles.swatchLabel}`}>3 种墨水</span>
+            <div
+              className={styles.floatPalette}
+              role="radiogroup"
+              aria-label="切换展示墨水配色"
+              onKeyDown={handlePaletteKey}
+            >
+              {PALETTES.map((p) => (
+                <button
+                  key={p.id}
+                  id={`hero-ink-${p.id}`}
+                  type="button"
+                  role="radio"
+                  aria-checked={palette.id === p.id}
+                  aria-label={`${p.zh} · ${p.desc}`}
+                  title={`${p.zh} · ${p.desc}`}
+                  tabIndex={palette.id === p.id ? 0 : -1}
+                  className={`${styles.swatch} ${palette.id === p.id ? styles.swatchActive : ""}`}
+                  style={{ background: p.swatch }}
+                  onClick={() => setPaletteId(p.id)}
+                />
+              ))}
+              <span className={`mono ${styles.swatchLabel}`}>{palette.name}</span>
             </div>
 
             <div className={styles.seal} aria-hidden="true">

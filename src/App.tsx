@@ -11,10 +11,9 @@ import { Install } from "./components/Install";
 import { Method } from "./components/Method";
 import { Showcase } from "./components/Showcase";
 import { Ticker } from "./components/Ticker";
-import { Timeline } from "./components/Timeline";
 import { VideoModal } from "./components/VideoModal";
 import type { Film } from "./lib/content";
-import { setupLenis } from "./lib/smooth";
+import { scrollToId, setupLenis } from "./lib/smooth";
 
 export default function App() {
   const [film, setFilm] = useState<Film | null>(null);
@@ -24,16 +23,27 @@ export default function App() {
 
   useEffect(() => setupLenis(), []);
 
+  // Honour deep links such as /#studio after the first paint.
+  useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (!hash) return;
+    const timer = window.setTimeout(() => scrollToId(hash, { updateHash: false }), 260);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        跳到主要内容
+      </a>
       {!reduce ? (
         <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       ) : null}
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero onPlay={openFilm} />
         <Ticker />
         <About />
@@ -43,7 +53,6 @@ export default function App() {
         <Showcase onOpen={openFilm} />
         <Method />
         <Briefs />
-        <Timeline />
       </main>
       <Footer />
       <VideoModal film={film} onClose={closeFilm} />

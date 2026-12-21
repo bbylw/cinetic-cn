@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { LINKS } from "../lib/content";
-import { ArrowUpRight, Check } from "./Icons";
+import { Check } from "./Icons";
 import { Reveal } from "./Reveal";
 import styles from "./Capabilities.module.css";
 
@@ -60,7 +60,7 @@ function Card({ index, tag, title, desc, visual, className = "", delay = 0, link
           target="_blank"
           rel="noreferrer"
         >
-          {link.label} <ArrowUpRight size={14} />
+          {link.label}
         </a>
       ) : null}
     </Reveal>
@@ -149,7 +149,7 @@ function TypeVisual() {
       </div>
       <div className={`mono ${styles.typeCaption}`}>
         <span className={styles.typeBar} />
-        formal → familiar · 一句话，语气就变了
+        formal / familiar · 一句话，语气就变了
       </div>
     </div>
   );
@@ -299,7 +299,7 @@ export function Capabilities() {
             index="05"
             tag="Pace"
             title="找到慢下来的那几秒"
-            desc="tempo.py 量出整支片子的视觉活动，指出最安静与最热闹的段落，再由你决定：哪一拍的停顿是呼吸，哪一拍该收紧。"
+            desc="tempo.py 量出整支片子的视觉活动，指出最安静与最热闹的段落，再由创作者的判断决定：哪一拍的停顿是呼吸，哪一拍该收紧。"
             visual={<TempoVisual />}
             className={styles.span7}
             link={{ href: LINKS.studioGuide, label: "节奏审查" }}

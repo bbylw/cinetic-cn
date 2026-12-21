@@ -1,0 +1,25 @@
+{
+  "name": "Cinetic — 把一句 brief，拍成一部电影。",
+  "short_name": "Cinetic",
+  "description": "为编程智能体打造的运动设计技能。成片与可编辑源码一起交付。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FCFDFE",
+  "theme_color": "#FCFDFE",
+  "icons": [
+    {
+      "src": "/brand/mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/mark-512-dark.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

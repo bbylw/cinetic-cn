@@ -1,8 +1,8 @@
 export const REPO = "https://github.com/Leonxlnx/cinetic";
+export const STARS = 7726;
 export const LINKS = {
   repo: REPO,
   release: `${REPO}/releases/tag/v3.0.0`,
-  changelog: `${REPO}/blob/main/CHANGELOG.md`,
   studioGuide: `${REPO}/blob/main/docs/studio.md`,
   studioSkill: `${REPO}/skills/cinetic-studio/SKILL.md`,
   examplesJump: `${REPO}/tree/main/examples/jump`,
@@ -31,7 +31,7 @@ export const INSTALL_TABS: InstallTab[] = [
     label: "一键安装",
     hint: "推荐",
     lines: [{ prompt: "$", cmd: INSTALL_CMD, tone: "azure" }],
-    note: "在终端运行，把 Studio 装进你的智能体。也可以把 skills/cinetic-studio 整个文件夹复制到智能体的 skills 目录，或从 v3.0.0 Release 下载 ZIP / .skill 文件。请保持文件夹名称与内容不变。",
+    note: "在终端运行，把 Studio 装进编程智能体。也可以把 skills/cinetic-studio 整个文件夹复制到智能体的 skills 目录，或从 v3.0.0 Release 下载 ZIP / .skill 文件。请保持文件夹名称与内容不变。",
   },
   {
     id: "codex",
@@ -77,6 +77,7 @@ export const PALETTES = [
     swatch: "#06408A",
     ink: ["#032C66", "#06408A", "#0A57A8", "#0574C7", "#2E9BEF", "#8CCBF7"],
     drops: ["#F28A2E", "#F7B267", "#E06A1B"],
+    canvas: { base: "#032C66", mid: "#06408A", light: "#0A57A8", accent: "#F28A2E" },
   },
   {
     id: "Coral",
@@ -86,6 +87,7 @@ export const PALETTES = [
     swatch: "#B92E25",
     ink: ["#5E1410", "#8E211C", "#B92E25", "#D8413C", "#F0654F", "#F7A08C"],
     drops: ["#7D4FD6", "#A98BF0", "#5F35B8"],
+    canvas: { base: "#5E1410", mid: "#8E211C", light: "#B92E25", accent: "#7D4FD6" },
   },
   {
     id: "Lagoon",
@@ -95,6 +97,7 @@ export const PALETTES = [
     swatch: "#0E7C78",
     ink: ["#07423F", "#0A5E5B", "#0E7C78", "#11938C", "#2FB5AC", "#8EDDD6"],
     drops: ["#F273A8", "#F8A9C6", "#DE4F8C"],
+    canvas: { base: "#07423F", mid: "#0A5E5B", light: "#0E7C78", accent: "#F273A8" },
   },
 ] as const;
 
@@ -306,42 +309,6 @@ export const BRIEFS = [
   },
 ];
 
-export const RELEASES = [
-  {
-    version: "v3.0.0",
-    date: "2026-12-16",
-    title: "把运动设计交给编程智能体",
-    desc: "一个可移植的 Studio 文件夹：八种合成工具、运动中的字体、声画同步与成片审查。从 brief 开始，得到影片和可编辑的源码。",
-    tags: ["Studio", "八种合成工具", "运动字体", "本地试听室"],
-    link: `${REPO}/releases/tag/v3.0.0`,
-    current: true,
-  },
-  {
-    version: "v2.0.0",
-    date: "2026-11-29",
-    title: "导演的方法，而不是模板",
-    desc: "九条标准、十一步默认流程、192 个成品运动片段组成的片段库，以及五支示例片。差距来自导演，而不是特效。",
-    tags: ["导演手册", "192 个片段", "Remotion 套件"],
-    link: `${REPO}/releases/tag/v2.0.0`,
-  },
-  {
-    version: "v1.5.1",
-    date: "2026-11-04",
-    title: "社区贡献与修正",
-    desc: "更准确的 BT.709 色彩标签、由版面决定换行的台词布局、按章节展开的发布片，以及允许一个强调斜体的字体规则。",
-    tags: ["BT.709", "布局换行", "章节结构"],
-    link: `${REPO}/releases/tag/v1.5.1`,
-  },
-  {
-    version: "v1.5.0",
-    date: "2026-11-04",
-    title: "场景库、真实音效与节奏门禁",
-    desc: "34 个内置场景、真实授权音效，以及让「永不变速」成为硬规则的节奏门禁——电影感来自节奏，而不是滤镜。",
-    tags: ["34 个场景", "真实音效", "节奏门禁"],
-    link: `${REPO}/releases/tag/v1.5.0`,
-  },
-];
-
 export const PROCESS_STEPS = [
   {
     n: "01",
@@ -361,6 +328,6 @@ export const PROCESS_STEPS = [
   {
     n: "04",
     title: "改一个词，重渲",
-    desc: "影片和代码都在你手里：换一种墨水、一句文案，再来一遍。",
+    desc: "影片和代码都在手边：换一种墨水、一句文案，再来一遍。",
   },
 ];

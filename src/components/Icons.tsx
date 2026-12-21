@@ -17,33 +17,6 @@ function base({ size = 18, ...rest }: IconProps) {
   };
 }
 
-export function ArrowRight(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M5 12h14" />
-      <path d="m13 6 6 6-6 6" />
-    </svg>
-  );
-}
-
-export function ArrowUpRight(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M7 17 17 7" />
-      <path d="M8 7h9v9" />
-    </svg>
-  );
-}
-
-export function ArrowDown(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M12 5v14" />
-      <path d="m6 13 6 6 6-6" />
-    </svg>
-  );
-}
-
 export function Play(props: IconProps) {
   return (
     <svg {...base(props)} fill="currentColor" stroke="none">

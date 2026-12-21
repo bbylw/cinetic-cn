@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { INSTALL_TABS, PROCESS_STEPS } from "../lib/content";
 import { CopyButton } from "./CopyButton";
@@ -30,11 +30,23 @@ export function Install() {
   const tab = INSTALL_TABS[active];
   const allCommands = tab.lines.map((l) => l.cmd).join("\n");
 
+  useEffect(() => {
+    const tabEl = tabRefs.current[active];
+    const list = tabEl?.parentElement;
+    if (!tabEl || !list) return;
+    const left = tabEl.offsetLeft - list.clientWidth / 2 + tabEl.clientWidth / 2;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+  }, [active]);
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    let next = active;
+    if (e.key === "ArrowRight") next = (active + 1) % INSTALL_TABS.length;
+    else if (e.key === "ArrowLeft") next = (active - 1 + INSTALL_TABS.length) % INSTALL_TABS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = INSTALL_TABS.length - 1;
+    else return;
     e.preventDefault();
-    const dir = e.key === "ArrowRight" ? 1 : -1;
-    const next = (active + dir + INSTALL_TABS.length) % INSTALL_TABS.length;
     setActive(next);
     tabRefs.current[next]?.focus();
   };
@@ -52,7 +64,7 @@ export function Install() {
               <em>开拍。</em>
             </h2>
             <p className="lead">
-              选一种方式安装 Studio，然后在你的编程智能体里点名{" "}
+              选一种方式安装 Studio，然后在编程智能体里点名{" "}
               <code className={styles.inlineCode}>$cinetic-studio</code>。剩下的，交给导演。
             </p>
           </Reveal>

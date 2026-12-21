@@ -261,6 +261,18 @@
   color: var(--ink-60);
 }
 
+.noteActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.noteActions a {
+  font-size: 13.5px;
+}
+
 .cmd {
   font-family: var(--font-mono);
   font-size: 0.86em;

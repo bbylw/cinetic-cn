@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { FEATURED_FILM, FILMS, LINKS } from "../lib/content";
 import type { Film } from "../lib/content";
-import { ArrowUpRight, Play, Speaker } from "./Icons";
+import { Play, Speaker } from "./Icons";
 import { Reveal } from "./Reveal";
 import styles from "./Showcase.module.css";
 
@@ -20,11 +20,13 @@ function FilmCard({ film, onOpen, className, delay = 0 }: FilmCardProps) {
     const v = videoRef.current;
     if (!v) return;
     if (!window.matchMedia("(hover: none)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
         if (entry.isIntersecting) {
+          if (v.readyState < 2) v.load();
           v.play().catch(() => {});
         } else {
           v.pause();
@@ -76,7 +78,7 @@ function FilmCard({ film, onOpen, className, delay = 0 }: FilmCardProps) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           tabIndex={-1}
           aria-hidden="true"
         />
@@ -164,18 +166,18 @@ export function Showcase({ onOpen }: ShowcaseProps) {
 
         <Reveal className={styles.credit} delay={0.05}>
           <p>
-            四支短片与 v3 开场片均以 MIT 许可随仓库发布；部分音乐与素材来自第三方，署名见各片
+            四支短片与 v3 开场片均以 MIT 许可随项目发布；部分音乐与素材来自第三方，署名见各片
             credits。
           </p>
           <div className={styles.creditLinks}>
             <a href={LINKS.mediaReadme} target="_blank" rel="noreferrer">
-              媒体分支说明 <ArrowUpRight size={13} />
+              媒体分支说明
             </a>
             <a href={LINKS.mediaCredits} target="_blank" rel="noreferrer">
-              v3 开场片署名 <ArrowUpRight size={13} />
+              v3 开场片署名
             </a>
             <a href={LINKS.examplesLaunch} target="_blank" rel="noreferrer">
-              跟着剪辑图学开场片 <ArrowUpRight size={13} />
+              跟着剪辑图学开场片
             </a>
           </div>
         </Reveal>

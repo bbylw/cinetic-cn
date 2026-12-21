@@ -1,9 +1,9 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import type { MouseEvent } from "react";
 import type { Film } from "../lib/content";
 import { setScrollLocked } from "../lib/smooth";
-import { ArrowUpRight, Close } from "./Icons";
+import { Close } from "./Icons";
 import styles from "./VideoModal.module.css";
 
 type VideoModalProps = {
@@ -13,19 +13,56 @@ type VideoModalProps = {
 
 export function VideoModal({ film, onClose }: VideoModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!film) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const background = [
+      document.querySelector("header"),
+      document.querySelector("main"),
+      document.querySelector("footer"),
+    ].filter((el): el is HTMLElement => el instanceof HTMLElement);
+    for (const el of background) el.inert = true;
     setScrollLocked(true);
-    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 120);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 90);
+
+    const getFocusable = () => {
+      if (!dialogRef.current) return [];
+      return Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
     };
-    window.addEventListener("keydown", onKey);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKey, true);
     return () => {
       window.clearTimeout(focusTimer);
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKey, true);
+      for (const el of background) el.inert = false;
       setScrollLocked(false);
+      previous?.focus({ preventScroll: true });
     };
   }, [film, onClose]);
 
@@ -34,26 +71,28 @@ export function VideoModal({ film, onClose }: VideoModalProps) {
       {film ? (
         <motion.div
           className={styles.backdrop}
-          initial={{ opacity: 0 }}
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={reduce ? undefined : { opacity: 0 }}
           transition={{ duration: 0.3 }}
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
             className={styles.dialog}
             role="dialog"
             aria-modal="true"
-            aria-label={film.title}
-            initial={{ opacity: 0, y: 26, scale: 0.97 }}
+            aria-labelledby="video-modal-title"
+            aria-describedby="video-modal-desc"
+            initial={reduce ? false : { opacity: 0, y: 26, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.98 }}
+            exit={reduce ? undefined : { opacity: 0, y: 18, scale: 0.98 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e: MouseEvent<HTMLDivElement>) => e.stopPropagation()}
           >
             <div className={styles.head}>
               <div>
-                <h3>{film.title}</h3>
+                <h3 id="video-modal-title">{film.title}</h3>
                 <p className="mono">
                   {film.runtime} · {film.format} · {film.sound}
                 </p>
@@ -75,6 +114,7 @@ export function VideoModal({ film, onClose }: VideoModalProps) {
                 src={film.src}
                 poster={film.poster}
                 controls
+                tabIndex={-1}
                 autoPlay
                 playsInline
                 preload="metadata"
@@ -86,10 +126,10 @@ export function VideoModal({ film, onClose }: VideoModalProps) {
             </div>
 
             <div className={styles.foot}>
-              <p>{film.desc}</p>
+              <p id="video-modal-desc">{film.desc}</p>
               {film.credits ? (
                 <a className="text-link" href={film.credits} target="_blank" rel="noreferrer">
-                  音乐与素材署名 <ArrowUpRight size={14} />
+                  音乐与素材署名
                 </a>
               ) : null}
             </div>

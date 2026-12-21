@@ -18,7 +18,7 @@ export function Briefs() {
             </h2>
             <p className="lead">
               不知道从哪开始？把下面任意一段交给装了 Studio
-              的智能体——或者把它换成你自己的产品。每张提词卡都能一键复制。
+              的智能体——或者把它换成自己的产品。每张提词卡都能一键复制。
             </p>
           </div>
         </Reveal>

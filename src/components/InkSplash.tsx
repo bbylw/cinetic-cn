@@ -185,31 +185,61 @@ export function InkSplash({ palette, playKey, className, frameRef }: InkSplashPr
       }
     };
 
-    resize();
-    const start = performance.now();
     const duration = 1800;
+    let start = 0;
+    let progress = reduce ? 1 : 0;
+    let started = false;
 
-    const tick = (now: number) => {
-      const p = reduce ? 1 : clamp01((now - start) / duration);
+    const render = (p: number) => {
+      progress = p;
       draw(p);
       const frame = Math.min(299, Math.round(clamp01((p - 0.05) / 0.95) * 270));
       if (frame !== lastFrame && frameRef?.current) {
         frameRef.current.textContent = String(frame).padStart(3, "0");
         lastFrame = frame;
       }
+    };
+
+    const tick = (now: number) => {
+      const p = reduce ? 1 : clamp01((now - start) / duration);
+      render(p);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
+    const play = () => {
+      cancelAnimationFrame(raf);
+      lastFrame = -1;
+      if (frameRef?.current) frameRef.current.textContent = "000";
+      if (reduce) {
+        render(1);
+        return;
+      }
+      start = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+
+    resize();
+    if (reduce) render(1);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (started || !entries[0]?.isIntersecting) return;
+        started = true;
+        play();
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(wrap);
 
     const ro = new ResizeObserver(() => {
       resize();
-      draw(reduce ? 1 : lastFrame >= 0 ? clamp01(lastFrame / 270) : 0);
+      draw(progress);
     });
     ro.observe(wrap);
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       ro.disconnect();
     };
   }, [palette, playKey, frameRef]);

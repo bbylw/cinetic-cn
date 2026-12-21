@@ -14,9 +14,9 @@
   <a href="https://github.com/sponsors/Leonxlnx"><img src="https://raw.githubusercontent.com/Leonxlnx/cinetic/main/.github/sponsor.svg" alt="在 GitHub 上赞助 Leon Lin"></a>
 </p>
 
-**Cinetic v3** 是为编程智能体打造的运动设计技能。把开场片、功能演示、产品更新或解说片的 brief 交给你的智能体，Cinetic Studio 会帮它写脚本、让画面动起来、把剪辑卡在音乐上，并在交付前检查成片。你得到的是影片，**还有能改它的代码**。
+**Cinetic v3** 是为编程智能体打造的运动设计技能。把开场片、功能演示、产品更新或解说片的 brief 交给智能体，Cinetic Studio 会替它写脚本、让画面动起来、把剪辑卡在音乐上，并在交付前检查成片。交付的是影片，**还有能改它的代码**。
 
-这支一分钟的展示片就是用 Studio 制作的。片中的片段都是你可以拍出的影片示例。
+这支一分钟的展示片就是用 Studio 制作的。片中的片段都是可以实际拍出的影片示例。
 
 <p align="center">
   <a href="#install-studio">安装 Studio</a> ·
@@ -35,7 +35,7 @@
 npx skills add Leonxlnx/cinetic --skill cinetic-studio
 ```
 
-或者把 [`skills/cinetic-studio`](https://github.com/Leonxlnx/cinetic/tree/main/skills/cinetic-studio) 复制到你的智能体的 skills 目录。[v3 下载页](https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0) 提供内容相同的 ZIP 包与 `.skill` 文件，任选其一即可。请保持文件夹名称与内容不变。
+或者把 [`skills/cinetic-studio`](https://github.com/Leonxlnx/cinetic/tree/main/skills/cinetic-studio) 复制到智能体的 skills 目录。[v3 下载页](https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0) 提供内容相同的 ZIP 包与 `.skill` 文件，任选其一即可。请保持文件夹名称与内容不变。
 
 ### Codex 与 Claude Code 插件
 
@@ -63,7 +63,7 @@ codex plugin add cinetic@cinetic
 python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless
 ```
 
-[安装细节与第一批命令](https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md#start-small) · [阅读技能说明](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/SKILL.md) · [使用你自己的渲染器](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md) · [新特性](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md)
+[安装细节与第一批命令](https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md#start-small) · [阅读技能说明](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/SKILL.md) · [接入任意渲染器](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md) · [新特性](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md)
 
 ## 开场片里有什么
 
@@ -81,7 +81,7 @@ python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless
 
 > 用 $cinetic-studio 为我们的页面编辑器做一支发布片。用宣传册里的那条河，展示新的文字环绕功能如何工作。
 
-Studio 没有参考片也能开始。如果有参考片，告诉智能体要研究哪一个瞬间：它会比较本地文件里的节奏与运动，同时为你创作原创画面。默认的横屏格式是 1920 × 1080、60 fps；需要其他尺寸或时长，请在 brief 里说明。
+Studio 没有参考片也能开始。如果有参考片，可以告诉智能体要研究哪一个瞬间：它会比较本地文件里的节奏与运动，同时创作原创画面。默认的横屏格式是 1920 × 1080、60 fps；需要其他尺寸或时长，请在 brief 里说明。
 
 ## v3 里有什么
 
@@ -95,7 +95,7 @@ Studio 没有参考片也能开始。如果有参考片，告诉智能体要研�
 
 ### 看特效动起来
 
-在仓库检出目录中，安装可选依赖后，渲染一段无声测试与一张接触表。下面的命令会把结果写到当前目录的 `out/`。
+在项目目录中，安装可选依赖后，渲染一段无声测试与一张接触表。下面的命令会把结果写到当前目录的 `out/`。
 
 ```sh
 python skills/cinetic-studio/scripts/fx_preview.py --sheet out/FX.png --movie out/FX.mp4
@@ -110,4 +110,4 @@ python skills/cinetic-studio/scripts/tempo.py out/FX.mp4 --out out/pace.json --t
 
 ## 许可证
 
-[MIT](https://github.com/Leonxlnx/cinetic/blob/main/LICENSE) © 2026 Leonxlnx。Studio 的声音目录链接到各自条款下的录音，请检查每条录音的许可，并把所需的署名放进你的影片。开场片及其第三方素材不包含在技能包内。
+[MIT](https://github.com/Leonxlnx/cinetic/blob/main/LICENSE) © 2026 Leonxlnx。Studio 的声音目录链接到各自条款下的录音，请检查每条录音的许可，并把所需的署名放进成片。开场片及其第三方素材不包含在技能包内。

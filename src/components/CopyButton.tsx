@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy } from "./Icons";
+import { Check, Close, Copy } from "./Icons";
 
 type CopyButtonProps = {
   text: string;
@@ -42,7 +42,7 @@ export function CopyButton({
   onDark = false,
   className = "",
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -53,22 +53,37 @@ export function CopyButton({
 
   async function handleCopy() {
     const ok = await writeClipboard(text);
-    if (!ok) return;
-    setCopied(true);
+    const next = ok ? "copied" : "failed";
+    setStatus(next);
     if (timer.current) window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setCopied(false), 1800);
+    timer.current = window.setTimeout(() => setStatus("idle"), ok ? 1800 : 2600);
   }
 
+  const shownLabel = status === "copied" ? copiedLabel : status === "failed" ? "复制失败" : label;
+  const statusText =
+    status === "copied" ? copiedLabel : status === "failed" ? "复制失败，请手动选择命令复制" : "";
+
   return (
-    <button
-      type="button"
-      className={`copy-btn ${onDark ? "on-dark" : ""} ${className}`}
-      data-copied={copied}
-      onClick={handleCopy}
-      aria-label={copied ? copiedLabel : `${label}：${text.slice(0, 48)}`}
-    >
-      {copied ? <Check size={14} /> : <Copy size={14} />}
-      <span>{copied ? copiedLabel : label}</span>
-    </button>
+    <>
+      <button
+        type="button"
+        className={`copy-btn ${onDark ? "on-dark" : ""} ${className}`}
+        data-copied={status === "copied" ? "true" : status === "failed" ? "failed" : "false"}
+        onClick={handleCopy}
+        aria-label={status === "idle" ? `${label}：${text.slice(0, 48)}` : shownLabel}
+      >
+        {status === "copied" ? (
+          <Check size={14} />
+        ) : status === "failed" ? (
+          <Close size={14} />
+        ) : (
+          <Copy size={14} />
+        )}
+        <span>{shownLabel}</span>
+      </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {statusText}
+      </span>
+    </>
   );
 }

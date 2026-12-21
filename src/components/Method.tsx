@@ -1,8 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { METHODS } from "../lib/content";
-import { ArrowUpRight } from "./Icons";
 import { Reveal } from "./Reveal";
 import styles from "./Method.module.css";
 
@@ -10,11 +9,26 @@ export function Method() {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   const step = METHODS[active];
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const tab = tabRefs.current[active];
+    const rail = tab?.parentElement;
+    if (!tab || !rail) return;
+    const left = tab.offsetLeft - rail.clientWidth / 2 + tab.clientWidth / 2;
+    rail.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+  }, [active, reduce]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    let next = active;
+    if (e.key === "ArrowRight") next = (active + 1) % METHODS.length;
+    else if (e.key === "ArrowLeft") next = (active - 1 + METHODS.length) % METHODS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = METHODS.length - 1;
+    else return;
     e.preventDefault();
-    setActive((i) => (i + (e.key === "ArrowRight" ? 1 : -1) + METHODS.length) % METHODS.length);
+    setActive(next);
+    tabRefs.current[next]?.focus();
   };
 
   return (
@@ -38,7 +52,7 @@ export function Method() {
 
         <Reveal className={styles.railWrap} delay={0.06}>
           <span className={`mono ${styles.railHint}`} aria-hidden="true">
-            ← 左右滑动，查看全部五站 →
+            左右滑动，查看全部五站
           </span>
           <div
             className={styles.rail}
@@ -49,6 +63,9 @@ export function Method() {
             {METHODS.map((m, i) => (
               <button
                 key={m.id}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
                 type="button"
                 role="tab"
                 id={`method-tab-${m.id}`}
@@ -93,7 +110,7 @@ export function Method() {
                     ))}
                   </ul>
                   <a className="text-link" href={step.link} target="_blank" rel="noreferrer">
-                    {step.linkLabel} <ArrowUpRight size={14} />
+                    {step.linkLabel}
                   </a>
                 </div>
 
